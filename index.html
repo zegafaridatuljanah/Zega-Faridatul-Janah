@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zega Faridatul Janah</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: #0b1220;
+      color: #fff;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ---- Navbar ---- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 1rem;
+      background: rgba(11, 18, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(34, 211, 238, 0.1);
+    }
+
+    nav a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #22d3ee;
+    }
+
+    /* ---- Sections ---- */
+    section {
+      min-height: 100vh;
+      padding: 5rem 1.5rem 3rem;
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 50%;
+      height: 3px;
+      background: linear-gradient(90deg, #22d3ee, transparent);
+      margin-top: 0.3rem;
+      border-radius: 2px;
+    }
+
+    /* ---- Hero ---- */
+    #hero {
+      position: relative;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.08), transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.12), transparent 60%);
+      border-radius: 50%;
+      top: 20%;
+      left: 30%;
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .hero-glow:nth-child(2) {
+      top: 60%;
+      left: 60%;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.08), transparent 60%);
+    }
+
+    /* Floating 3D shapes */
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.15;
+    }
+
+    .shape-1 {
+      width: 60px;
+      height: 60px;
+      border: 2px solid #22d3ee;
+      top: 15%;
+      left: 10%;
+    }
+
+    .shape-2 {
+      width: 40px;
+      height: 40px;
+      background: #22d3ee;
+      top: 70%;
+      right: 15%;
+    }
+
+    .shape-3 {
+      width: 80px;
+      height: 80px;
+      border: 2px solid #22d3ee;
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      bottom: 20%;
+      left: 15%;
+    }
+
+    .shape-4 {
+      width: 30px;
+      height: 30px;
+      background: #22d3ee;
+      border-radius: 4px;
+      transform: rotate(45deg);
+      top: 25%;
+      right: 20%;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22d3ee, #0b1220);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #0b1220;
+      margin: 0 auto 1.5rem;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 40px rgba(34, 211, 238, 0.25);
+    }
+
+    #hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      position: relative;
+      z-index: 1;
+    }
+
+    #hero h1 span {
+      background: linear-gradient(135deg, #22d3ee, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      color: #94a3b8;
+      margin-top: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .scroll-indicator {
+      margin-top: 3rem;
+      font-size: 1.5rem;
+      color: #22d3ee;
+      animation: bounce 2s infinite;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+
+    /* ---- About ---- */
+    #about p {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin-bottom: 1rem;
+    }
+
+    /* ---- Skills ---- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-badge {
+      background: rgba(34, 211, 238, 0.06);
+      border: 1px solid rgba(34, 211, 238, 0.15);
+      border-radius: 12px;
+      padding: 1rem 0.75rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #22d3ee;
+      transition: all 0.3s;
+    }
+
+    .skill-badge:hover {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: #22d3ee;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(34, 211, 238, 0.15);
+    }
+
+    /* ---- Projects ---- */
+    .projects-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 1.5rem;
+      transition: all 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(34, 211, 238, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(34, 211, 238, 0.08);
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #22d3ee;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 1rem;
+    }
+
+    .project-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #22d3ee;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ---- Contact ---- */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.06);
+      border: 1px solid rgba(34, 211, 238, 0.15);
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #22d3ee;
+      transition: all 0.3s;
+    }
+
+    .social-link:hover {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: #22d3ee;
+      transform: translateY(-2px);
+    }
+
+    .social-link svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ---- Footer ---- */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: #475569;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    /* ---- Scroll Animations ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---- Responsive ---- */
+    @media (min-width: 600px) {
+      section {
+        padding: 6rem 2rem 4rem;
+      }
+      #hero h1 {
+        font-size: 3rem;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+      nav {
+        gap: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow"></div>
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+
+    <div class="avatar">Z</div>
+    <h1><span>Zega Faridatul Janah</span></h1>
+    <p class="tagline">Creating Possibilities and Inspiring Abilities</p>
+    <div class="scroll-indicator">↓</div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2 class="section-title reveal">About</h2>
+    <p class="reveal">I am a dedicated <strong>Special Education Teacher</strong> passionate about empowering every unique learner to reach their full potential.</p>
+    <p class="reveal">With a heart for inclusive education, I believe every child deserves a learning environment that celebrates their strengths and supports their growth.</p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2 class="section-title reveal">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-badge reveal">Problem Solving</div>
+      <div class="skill-badge reveal">Konseling</div>
+      <div class="skill-badge reveal">Special Education</div>
+      <div class="skill-badge reveal">Inclusive Teaching</div>
+      <div class="skill-badge reveal">Child Development</div>
+      <div class="skill-badge reveal">Behavior Management</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2 class="section-title reveal">Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <h3>Inclusive Classroom</h3>
+        <p>Designing adaptive learning strategies for students with diverse needs in mainstream classrooms.</p>
+        <a href="#" class="project-link">Learn More →</a>
+      </div>
+      <div class="project-card reveal">
+        <h3>Counseling Hub</h3>
+        <p>A safe space program for students to build emotional resilience and social skills through group counseling.</p>
+        <a href="#" class="project-link">Learn More →</a>
+      </div>
+      <div class="project-card reveal">
+        <h3>Skill Builders</h3>
+        <p>Workshop series focusing on life skills and independence for children with special needs.</p>
+        <a href="#" class="project-link">Learn More →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2 class="section-title reveal">Contact</h2>
+    <div class="social-links">
+      <a href="https://instagram.com/zega_frd" target="_blank" rel="noopener" class="social-link reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        Instagram
+      </a>
+      <a href="https://linkedin.com/in/zega-faridatul-janah" target="_blank" rel="noopener" class="social-link reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/zega-frd" target="_blank" rel="noopener" class="social-link reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a href="mailto:faridatuljanahzega@gmail.com" class="social-link reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Email
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>&copy; 2026 Zega Faridatul Janah</footer>
+
+  <script>
+    // --- Scroll Reveal ---
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    // --- Anime.js 3D Animations ---
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // Floating shapes orbiting 3D effect
+      const shapes = document.querySelectorAll('.shape');
+      shapes.forEach((shape, i) => {
+        const delay = i * 400;
+        anime({
+          targets: shape,
+          translateX: [
+            { value: anime.random(-30, 30), duration: 2000 },
+            { value: anime.random(-30, 30), duration: 2000 },
+            { value: anime.random(-30, 30), duration: 2000 }
+          ],
+          translateY: [
+            { value: anime.random(-30, 30), duration: 2500 },
+            { value: anime.random(-30, 30), duration: 2500 },
+            { value: anime.random(-30, 30), duration: 2500 }
+          ],
+          rotate: [
+            { value: anime.random(-15, 15), duration: 3000 },
+            { value: anime.random(-15, 15), duration: 3000 },
+            { value: anime.random(-15, 15), duration: 3000 }
+          ],
+          scale: [
+            { value: [0.8, 1.2], duration: 2000 },
+            { value: [1.2, 0.8], duration: 2000 },
+            { value: [0.8, 1.2], duration: 2000 }
+          ],
+          delay: delay,
+          direction: 'alternate',
+          loop: true,
+          easing: 'easeInOutQuad'
+        });
+      });
+
+      // 3D Tilt effect on avatar - follows mouse
+      const avatar = document.querySelector('.avatar');
+      const hero = document.getElementById('hero');
+
+      hero.addEventListener('mousemove', (e) => {
+        const rect = hero.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -15;
+        const rotateY = ((x - centerX) / centerX) * 15;
+
+        anime({
+          targets: avatar,
+          rotateX: rotateX,
+          rotateY: rotateY,
+          scale: 1.05,
+          duration: 300,
+          easing: 'easeOutQuad'
+        });
+      });
+
+      hero.addEventListener('mouseleave', () => {
+        anime({
+          targets: avatar,
+          rotateX: 0,
+          rotateY: 0,
+          scale: 1,
+          duration: 500,
+          easing: 'easeOutElastic'
+        });
+      });
+
+      // Stagger animation on skill badges when they scroll into view
+      const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const badges = entry.target.querySelectorAll('.skill-badge');
+            anime({
+              targets: badges,
+              translateY: [40, 0],
+              opacity: [0, 1],
+              scale: [0.85, 1],
+              delay: anime.stagger(100),
+              duration: 600,
+              easing: 'easeOutQuad'
+            });
+            skillObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      const skillsSection = document.getElementById('skills');
+      skillObserver.observe(skillsSection);
+
+      // Stagger for project cards
+      const projectObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const cards = entry.target.querySelectorAll('.project-card');
+            anime({
+              targets: cards,
+              translateY: [50, 0],
+              opacity: [0, 1],
+              delay: anime.stagger(150),
+              duration: 700,
+              easing: 'easeOutQuad'
+            });
+            projectObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      const projectsSection = document.getElementById('projects');
+      projectObserver.observe(projectsSection);
+
+      // Stagger for social links
+      const contactObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const links = entry.target.querySelectorAll('.social-link');
+            anime({
+              targets: links,
+              translateX: [-30, 0],
+              opacity: [0, 1],
+              delay: anime.stagger(120),
+              duration: 600,
+              easing: 'easeOutQuad'
+            });
+            contactObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+
+      const contactSection = document.getElementById('contact');
+      contactObserver.observe(contactSection);
+    });
+  </script>
+</body>
+</html>
